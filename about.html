@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Roven Luo</title>
+
+  <!-- Fonts: Cormorant Garamond (display serif) + Inter (clean sans-serif) + Noto Sans SC (Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       CSS VARIABLES & RESET
+       ============================================ */
+    :root {
+      --bg: #F4F2ED;
+      --text-primary: #1A1A1A;
+      --text-secondary: #555555;
+      --text-tertiary: #888888;
+      --text-light: #AAAAAA;
+      --text-en: #666666;
+      --border-color: #D4D0C8;
+      --border-light: #E0DDD6;
+      --border-faint: #EAE7E0;
+      --font-display: 'Cormorant Garamond', 'Georgia', 'Playfair Display', serif;
+      --font-body: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+      --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ============================================
+       PAGE FADE-IN
+       ============================================ */
+    .page-wrapper {
+      opacity: 0;
+      animation: pageIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s forwards;
+    }
+
+    @keyframes pageIn {
+      to { opacity: 1; }
+    }
+
+    /* ============================================
+       SCROLL REVEAL
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       HEADER / NAVIGATION
+       ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      background: rgba(244, 242, 237, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .header__back {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .header__back:hover {
+      color: var(--text-primary);
+    }
+
+    .header__back-arrow {
+      font-size: 13px;
+    }
+
+    .header__logo {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .header__nav-item {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .header__nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .header__nav-item:hover {
+      opacity: 0.6;
+    }
+
+    .header__nav-item:hover::after {
+      width: 100%;
+    }
+
+    /* Active state for ABOUT nav */
+    .header__nav-item--active::after {
+      width: 100%;
+    }
+
+    /* ============================================
+       ABOUT PAGE LAYOUT
+       ============================================ */
+    .about-main {
+      padding: 140px 6vw 80px;
+      min-height: calc(100vh - 60px);
+    }
+
+    .about-container {
+      display: flex;
+      gap: 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Left column: Text content */
+    .about-left {
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .about-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 12px;
+    }
+
+    .about-rule {
+      width: 24px;
+      height: 1px;
+      background-color: var(--border-color);
+      margin: 16px 0;
+    }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .about-name-cn {
+      font-family: var(--font-cn);
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .about-title {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+    }
+
+    .about-cn {
+      font-family: var(--font-cn);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 2;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .about-cn p {
+      margin-bottom: 20px;
+    }
+
+    .about-cn p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-faint);
+      margin: 36px 0;
+    }
+
+    .about-en {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-en);
+    }
+
+    .about-en p {
+      margin-bottom: 16px;
+    }
+
+    .about-en p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Right column: Image and Contact */
+    .about-right {
+      flex: 0 0 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* About Image */
+    .about-image {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .about-image__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.03);
+      transition: filter 0.4s ease;
+    }
+
+    .about-image__img:hover {
+      filter: grayscale(10%) contrast(1.06);
+    }
+
+    .about-image__fallback {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(175deg, #E8E5DE 0%, #DDD9D0 50%, #D0CCC3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-image__fallback-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .contact-rule {
+      width: 24px;
+      height: 1px;
+      background-color: var(--border-color);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-item__label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+    }
+
+    .contact-item__link {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-primary);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 1px;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-item__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-color);
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-item__link:hover {
+      opacity: 0.6;
+    }
+
+    .contact-item__link:hover::after {
+      background-color: var(--text-primary);
+    }
+
+    /* CV Download */
+    .cv-link {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-primary);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 1px;
+      transition: opacity 0.3s ease;
+    }
+
+    .cv-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-color);
+      transition: background-color 0.3s ease;
+    }
+
+    .cv-link:hover {
+      opacity: 0.6;
+    }
+
+    .cv-link:hover::after {
+      background-color: var(--text-primary);
+    }
+
+    .cv-link__arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .cv-link:hover .cv-link__arrow {
+      transform: translateX(4px);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-footer__copy {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+    }
+
+    .site-footer__rights {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+
+    /* ============================================
+       RESPONSIVE — TABLET (max-width: 1024px)
+       ============================================ */
+    @media (max-width: 1024px) {
+      .header {
+        padding: 20px 32px;
+      }
+
+      .header__nav {
+        gap: 24px;
+      }
+
+      .about-main {
+        padding: 120px 32px 64px;
+      }
+
+      .about-container {
+        gap: 48px;
+      }
+
+      .about-right {
+        flex: 0 0 320px;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE — MOBILE (max-width: 768px)
+       ============================================ */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .header__left {
+        gap: 20px;
+      }
+
+      .header__back {
+        font-size: 10px;
+      }
+
+      .header__nav {
+        gap: 20px;
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 4px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .header__nav-item {
+        font-size: 10px;
+      }
+
+      .about-main {
+        padding: 100px 24px 48px;
+      }
+
+      .about-container {
+        flex-direction: column;
+        gap: 48px;
+      }
+
+      .about-left {
+        max-width: none;
+        order: 1;
+      }
+
+      .about-right {
+        flex: none;
+        width: 100%;
+        order: 2;
+      }
+
+      .about-name {
+        font-size: clamp(42px, 12vw, 64px);
+      }
+
+      .about-name-cn {
+        font-size: 15px;
+      }
+
+      .about-cn {
+        font-size: 14.5px;
+        line-height: 1.9;
+      }
+
+      .about-en {
+        font-size: 12.5px;
+      }
+
+      .about-image {
+        max-width: 100%;
+      }
+
+      .site-footer {
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE — SMALL MOBILE (max-width: 480px)
+       ============================================ */
+    @media (max-width: 480px) {
+      .header {
+        padding: 14px 20px;
+      }
+
+      .header__left {
+        gap: 16px;
+      }
+
+      .header__nav {
+        gap: 16px;
+      }
+
+      .about-main {
+        padding: 88px 20px 40px;
+      }
+
+      .about-cn {
+        font-size: 14px;
+      }
+
+      .about-name-cn {
+        font-size: 14px;
+      }
+
+      .about-en {
+        font-size: 12px;
+      }
+
+      .site-footer {
+        padding: 16px 20px;
+      }
+    }
+    /* CV Dropdown */
+    .header__nav-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header__nav-dropdown-trigger {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      position: relative;
+      padding: 0 0 2px 0;
+      margin: 0;
+      line-height: 1;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header__nav-dropdown-trigger::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-trigger {
+      opacity: 0.6;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-trigger::after {
+      width: 100%;
+    }
+
+    .header__nav-dropdown-arrow {
+      font-size: 8px;
+      opacity: 0.5;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-arrow {
+      transform: rotate(180deg);
+      opacity: 0.8;
+    }
+
+    .header__nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      min-width: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .header__nav-dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header__nav-dropdown-link:hover {
+      opacity: 0.55;
+    }
+
+    .header__nav-dropdown-link-arrow {
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .header__nav-dropdown-link:hover .header__nav-dropdown-link-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Mobile: no dropdown, direct download */
+    @media (max-width: 768px) {
+      .header__nav-dropdown-menu {
+        display: none;
+      }
+
+      .header__nav-dropdown-arrow {
+        display: none;
+      }
+
+      .header__nav-dropdown-trigger::after {
+        content: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header class="header">
+      <div class="header__left">
+        <a href="index.html" class="header__back">
+          <span class="header__back-arrow">←</span>
+          Back
+        </a>
+        <div class="header__logo">ROVEN LUO</div>
+      </div>
+      <nav class="header__nav">
+        <a href="about.html" class="header__nav-item header__nav-item--active">About</a>
+        <a href="index.html#projects" class="header__nav-item">Projects</a>
+        <!-- <a href="writing.html" class="header__nav-item">Writing</a> -->
+        <span class="header__nav-dropdown">
+          <button class="header__nav-dropdown-trigger">
+            CV
+            <span class="header__nav-dropdown-arrow">▾</span>
+          </button>
+          <span class="header__nav-dropdown-menu">
+            <a href="Roven-Luo-CV.pdf" class="header__nav-dropdown-link" download>
+              下载简历（PDF）
+              <span class="header__nav-dropdown-link-arrow">→</span>
+            </a>
+          </span>
+        </span>
+      </nav>
+    </header>
+
+    <!-- ========== ABOUT MAIN CONTENT ========== -->
+    <main class="about-main">
+      <div class="about-container">
+
+        <!-- Left Column: Text Content -->
+        <div class="about-left">
+          <div class="reveal">
+            <div class="about-label">About</div>
+            <div class="about-rule"></div>
+            <h1 class="about-name">Roven Luo</h1>
+            <p class="about-name-cn">罗润麟</p>
+            <p class="about-title">Curator, Writer, Exhibition Practitioner</p>
+            <div class="about-rule"></div>
+
+            <div class="about-cn">
+              <p>Roven 罗润麟是一名策展人、写作者与展览实践者，毕业于伦敦艺术大学 MA Curating and Collections。</p>
+              <p>他的实践关注展览如何通过文本、空间结构、图像关系与观看路径生成意义，并持续思考语言、可见性、观众经验与机构框架在当代艺术中的作用。</p>
+              <p>他的项目经验涵盖独立策展、学校与机构的集体展览、档案研究与艺术写作，工作内容包括展览概念发展、结构梳理、艺术家与作品选择、展览文本撰写、空间组织与现场实施。</p>
+              <p>写作方面，他关注展览、作品与文化实践之间的关系，尝试以清晰的语言回应复杂的视觉经验，并在中英文之间进行思考与表达。</p>
+              <p>他相信策展不仅是组织展览，更是提出问题、建立对话与创造观看条件的过程。</p>
+            </div>
+
+            <div class="about-divider"></div>
+
+            <div class="about-en">
+              <p>Roven Luo is a curator, writer, and exhibition practitioner based in London and China. He holds an MA in Curating and Collections from University of the Arts London.</p>
+              <p>His practice explores how exhibitions generate meaning through texts, spatial structures, image relations, and viewing conditions. He is particularly interested in the relationship between language, visibility, audience experience, and institutional frameworks in contemporary art.</p>
+              <p>Working across independent and collaborative projects, he is involved in curatorial research, exhibition development, artist and work selection, exhibition writing, spatial organisation, and on-site coordination.</p>
+              <p>As a writer, he focuses on the relationship between exhibitions, artworks, and cultural practices, and seeks to respond to complex visual experiences with clarity and precision in both Chinese and English.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Image and Contact -->
+        <div class="about-right">
+          <div class="reveal">
+            <!--
+              🔧 ABOUT IMAGE
+              ====================
+              Replace with portrait or exhibition documentation.
+              Recommended: portrait orientation, low saturation,
+              documentary style, at least 800px wide.
+              Supports .jpg or .png format.
+              ====================
+            -->
+            <div class="about-image">
+              <img class="about-image__img" src="images/about-image.jpg" alt="Roven Luo"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+              <div class="about-image__fallback" style="display:none;">
+                <span class="about-image__fallback-label">About Image<br>images/about-image.jpg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-section reveal">
+            <!-- Contact -->
+            <div class="contact-block">
+              <div class="contact-label">Contact</div>
+              <div class="contact-rule"></div>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <span class="contact-item__label">Email</span>
+                  <a href="mailto:roven0551@gmail.com" class="contact-item__link">roven0551@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-item__label">WeChat</span>
+                  <span class="contact-item__link" style="cursor: default;">Rovenluo_art</span>
+                </div>
+                <div class="contact-item">
+                  <span class="contact-item__label">Website</span>
+                  <a href="https://rovenluo.com" target="_blank" rel="noopener" class="contact-item__link">rovenluo.com</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- CV -->
+            <div class="contact-block">
+              <div class="contact-label">CV</div>
+              <div class="contact-rule"></div>
+              <a href="Roven-Luo-CV.pdf" class="cv-link" download>
+                Download CV (PDF)
+                <span class="cv-link__arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <span class="site-footer__copy">© 2025 Roven Luo</span>
+      <span class="site-footer__rights">All Rights Reserved</span>
+    </footer>
+
+  </div>
+
+  <script>
+    // ============================================
+    // Scroll reveal — IntersectionObserver
+    // ============================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -30px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // CV dropdown — mobile direct download
+    const cvTrigger = document.querySelector('.header__nav-dropdown-trigger');
+    if (cvTrigger) {
+      cvTrigger.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          window.location.href = 'Roven-Luo-CV.pdf';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

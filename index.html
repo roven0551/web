@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roven Luo — Curator, Writer, Exhibition Practitioner</title>
+
+  <!-- Fonts: Cormorant Garamond (display serif) + Inter (clean sans-serif) + Noto Sans SC (Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       CSS VARIABLES & RESET
+       ============================================ */
+    :root {
+      --bg: #F4F2ED;
+      --bg-warm: #F5F3EF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #555555;
+      --text-tertiary: #888888;
+      --text-light: #AAAAAA;
+      --border-color: #D4D0C8;
+      --border-light: #E0DDD6;
+      --font-display: 'Cormorant Garamond', 'Georgia', 'Playfair Display', serif;
+      --font-body: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+      --font-cn: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ============================================
+       PAGE FADE-IN
+       ============================================ */
+    .page-wrapper {
+      opacity: 0;
+      animation: pageIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s forwards;
+    }
+
+    @keyframes pageIn {
+      to { opacity: 1; }
+    }
+
+    /* ============================================
+       SCROLL REVEAL ANIMATION
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================
+       HEADER / NAVIGATION
+       ============================================ */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      background: transparent;
+      transition: background 0.4s ease;
+    }
+
+    .header--scrolled {
+      background: rgba(244, 242, 237, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .header__logo {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .header__nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .header__nav-item {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      position: relative;
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .header__nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .header__nav-item:hover {
+      opacity: 0.6;
+    }
+
+    .header__nav-item:hover::after {
+      width: 100%;
+    }
+
+    /* ============================================
+       HERO SECTION (UNCHANGED)
+       ============================================ */
+    .hero {
+      display: flex;
+      height: 100vh;
+      padding-top: 80px;
+    }
+
+    .hero__left {
+      flex: 0 0 55%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 48px 0 48px;
+      position: relative;
+    }
+
+    .hero__right {
+      flex: 0 0 45%;
+      position: relative;
+      overflow: hidden;
+      margin-top: -80px;
+      padding-top: 80px;
+    }
+
+    .hero__name {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 8vw, 128px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .hero__role {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .hero__separator {
+      width: 40px;
+      height: 1px;
+      background-color: var(--border-color);
+      margin-bottom: 32px;
+    }
+
+    .hero__bio {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+
+    .hero__image-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .hero__image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('images/hero-space.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: grayscale(30%) contrast(1.02);
+      z-index: 1;
+    }
+
+    .hero__image-fallback {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(175deg, #E8E5DE 0%, #D9D5CC 40%, #C8C4BA 70%, #B8B4AA 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 0;
+    }
+
+    .hero__image-fallback::before {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 18%;
+      width: 64%;
+      height: 76%;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero__image-fallback::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 32%;
+      width: 36%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.06) 100%);
+    }
+
+    .hero__image-fallback-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      z-index: 1;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ============================================
+       HERO BOTTOM BAR — Scroll to Projects
+       ============================================ */
+    .hero-bottom-bar {
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .hero-bottom-bar:hover {
+      background: #EDEAE4;
+    }
+
+    .hero-bottom-bar__label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .hero-bottom-bar__scroll {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-bottom-bar__arrow {
+      font-size: 12px;
+      display: inline-block;
+      animation: scrollArrowBounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollArrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* ============================================
+       PROJECTS INTRO SECTION
+       ============================================ */
+    .projects-intro {
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 48px 80px;
+      position: relative;
+    }
+
+    .projects-intro__content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      gap: 80px;
+    }
+
+    .projects-intro__left {
+      flex: 0 0 55%;
+    }
+
+    .projects-intro__label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 32px;
+    }
+
+    .projects-intro__headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .projects-intro__right {
+      flex: 0 0 35%;
+      padding-top: 8px;
+    }
+
+    .projects-intro__description {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    /* Scroll indicator — vertical line */
+    .projects-intro__scroll-indicator {
+      position: absolute;
+      left: 48px;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .projects-intro__scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--border-color), transparent);
+    }
+
+    .projects-intro__scroll-text {
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      writing-mode: vertical-rl;
+    }
+
+    /* ============================================
+       PROJECT LIST
+       ============================================ */
+    .projects-list {
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Single project item */
+    .project-item {
+      display: flex;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* Project text column */
+    .project-item__text {
+      flex: 0 0 40%;
+      padding: 64px 48px 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Project image column */
+    .project-item__image {
+      flex: 0 0 60%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Reversed layout for even projects */
+    .project-item--reversed .project-item__text {
+      order: 2;
+      padding: 64px 48px 64px 40px;
+    }
+
+    .project-item--reversed .project-item__image {
+      order: 1;
+    }
+
+    .project-item__number {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 20px;
+    }
+
+    .project-item__title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .project-item__meta {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    .project-item__role {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .project-item__description {
+      font-family: var(--font-cn);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 2;
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    /* View Project link */
+    .project-item__link {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .project-item__link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--text-primary);
+      transform-origin: left;
+      transform: scaleX(1);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .project-item__link:hover::after {
+      transform: scaleX(0);
+    }
+
+    .project-item__link-arrow {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      font-size: 14px;
+    }
+
+    .project-item__link:hover .project-item__link-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Project image styling */
+    .project-item__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.03);
+    }
+
+    /* Fallback placeholder for project images */
+    .project-item__img-fallback {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(175deg, #E8E5DE 0%, #DDD9D0 50%, #D0CCC3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-item__img-fallback-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-footer__copy {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+    }
+
+    .site-footer__links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .site-footer__link {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      position: relative;
+      padding-bottom: 2px;
+      transition: opacity 0.3s ease;
+    }
+
+    .site-footer__link::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-tertiary);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .site-footer__link:hover {
+      opacity: 0.6;
+    }
+
+    .site-footer__link:hover::after {
+      width: 100%;
+    }
+
+    /* ============================================
+       RESPONSIVE — TABLET (max-width: 1024px)
+       ============================================ */
+    @media (max-width: 1024px) {
+      .header {
+        padding: 20px 32px;
+      }
+
+      .header__nav {
+        gap: 24px;
+      }
+
+      .hero__left {
+        flex: 0 0 50%;
+        padding: 0 32px;
+      }
+
+      .hero__right {
+        flex: 0 0 50%;
+      }
+
+      .hero__name {
+        font-size: clamp(48px, 7vw, 96px);
+      }
+
+      .hero-bottom-bar {
+        padding: 16px 32px;
+      }
+
+      .projects-intro {
+        padding: 80px 32px 60px;
+      }
+
+      .projects-intro__content {
+        gap: 48px;
+      }
+
+      .projects-intro__left {
+        flex: 0 0 55%;
+      }
+
+      .projects-intro__right {
+        flex: 0 0 40%;
+      }
+
+      .projects-intro__scroll-indicator {
+        left: 32px;
+      }
+
+      .project-item__text {
+        flex: 0 0 42%;
+        padding: 48px 32px;
+      }
+
+      .project-item__image {
+        flex: 0 0 58%;
+      }
+
+      .project-item--reversed .project-item__text {
+        padding: 48px 32px;
+      }
+
+      .site-footer {
+        padding: 24px 32px;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE — MOBILE (max-width: 768px)
+       ============================================ */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .header__nav {
+        gap: 20px;
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        padding-top: 4px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .header__nav-item {
+        font-size: 10px;
+      }
+
+      .hero {
+        flex-direction: column;
+        min-height: auto;
+        padding-top: 120px;
+      }
+
+      .hero__left {
+        flex: none;
+        padding: 0 24px 48px;
+        justify-content: flex-start;
+      }
+
+      .hero__name {
+        font-size: clamp(42px, 12vw, 72px);
+        margin-bottom: 20px;
+      }
+
+      .hero__role {
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+
+      .hero__separator {
+        margin-bottom: 24px;
+      }
+
+      .hero__bio {
+        font-size: 14px;
+      }
+
+      .hero__right {
+        flex: none;
+        height: 50vh;
+        min-height: 320px;
+      }
+
+      .hero-bottom-bar {
+        padding: 14px 24px;
+      }
+
+      /* Projects intro — stacked */
+      .projects-intro {
+        min-height: auto;
+        padding: 64px 24px 48px;
+      }
+
+      .projects-intro__content {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .projects-intro__left {
+        flex: none;
+        width: 100%;
+      }
+
+      .projects-intro__right {
+        flex: none;
+        width: 100%;
+      }
+
+      .projects-intro__headline {
+        font-size: clamp(28px, 6vw, 40px);
+      }
+
+      .projects-intro__scroll-indicator {
+        display: none;
+      }
+
+      /* Project items — stacked vertical */
+      .project-item {
+        flex-direction: column;
+      }
+
+      .project-item__text {
+        flex: none;
+        width: 100%;
+        padding: 40px 24px 32px;
+        order: 1 !important;
+      }
+
+      .project-item__image {
+        flex: none;
+        width: 100%;
+        height: 50vh;
+        min-height: 280px;
+        order: 2 !important;
+      }
+
+      .project-item--reversed .project-item__text {
+        padding: 40px 24px 32px;
+      }
+
+      .project-item__description {
+        max-width: none;
+        font-size: 13px;
+        line-height: 1.9;
+      }
+
+      .site-footer {
+        padding: 20px 24px;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE — SMALL MOBILE (max-width: 480px)
+       ============================================ */
+    @media (max-width: 480px) {
+      .header {
+        padding: 14px 20px;
+      }
+
+      .header__nav {
+        gap: 16px;
+      }
+
+      .hero__left {
+        padding: 0 20px 36px;
+      }
+
+      .hero__right {
+        height: 45vh;
+        min-height: 260px;
+      }
+
+      .hero-bottom-bar {
+        padding: 12px 20px;
+      }
+
+      .projects-intro {
+        padding: 48px 20px 36px;
+      }
+
+      .project-item__text {
+        padding: 32px 20px 24px;
+      }
+
+      .project-item--reversed .project-item__text {
+        padding: 32px 20px 24px;
+      }
+
+      .project-item__image {
+        height: 40vh;
+        min-height: 220px;
+      }
+
+      .site-footer {
+        padding: 16px 20px;
+      }
+    }
+    /* CV Dropdown */
+    .header__nav-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header__nav-dropdown-trigger {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      position: relative;
+      padding: 0 0 2px 0;
+      margin: 0;
+      line-height: 1;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header__nav-dropdown-trigger::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--text-primary);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-trigger {
+      opacity: 0.6;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-trigger::after {
+      width: 100%;
+    }
+
+    .header__nav-dropdown-arrow {
+      font-size: 8px;
+      opacity: 0.5;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-arrow {
+      transform: rotate(180deg);
+      opacity: 0.8;
+    }
+
+    .header__nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      min-width: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+
+    .header__nav-dropdown:hover .header__nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .header__nav-dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header__nav-dropdown-link:hover {
+      opacity: 0.55;
+    }
+
+    .header__nav-dropdown-link-arrow {
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .header__nav-dropdown-link:hover .header__nav-dropdown-link-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Mobile: no dropdown, direct download */
+    @media (max-width: 768px) {
+      .header__nav-dropdown-menu {
+        display: none;
+      }
+
+      .header__nav-dropdown-arrow {
+        display: none;
+      }
+
+      .header__nav-dropdown-trigger::after {
+        content: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header class="header" id="header">
+      <div class="header__logo">ROVEN LUO</div>
+      <nav class="header__nav">
+        <a href="about.html" class="header__nav-item">About</a>
+        <a href="#projects" class="header__nav-item">Projects</a>
+        <!-- <a href="#" class="header__nav-item">Writing</a> -->
+        <span class="header__nav-dropdown">
+          <button class="header__nav-dropdown-trigger">
+            CV
+            <span class="header__nav-dropdown-arrow">▾</span>
+          </button>
+          <span class="header__nav-dropdown-menu">
+            <a href="Roven-Luo-CV.pdf" class="header__nav-dropdown-link" download>
+              下载简历（PDF）
+              <span class="header__nav-dropdown-link-arrow">→</span>
+            </a>
+          </span>
+        </span>
+      </nav>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <main class="hero">
+      <section class="hero__left">
+        <h1 class="hero__name">Roven Luo</h1>
+        <p class="hero__role">Curator, Writer, Exhibition Practitioner</p>
+        <div class="hero__separator"></div>
+        <p class="hero__bio">Working across exhibitions, texts, and spatial narratives.</p>
+      </section>
+
+      <section class="hero__right">
+        <div class="hero__image-wrapper">
+          <div class="hero__image"></div>
+          <div class="hero__image-fallback">
+            <span class="hero__image-fallback-label">
+              Exhibition Space Image<br>
+              images/hero-space.jpg
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== HERO BOTTOM BAR — Scroll to Projects ========== -->
+    <div class="hero-bottom-bar" id="heroBottomBar">
+      <span class="hero-bottom-bar__label">View Selected Projects</span>
+      <span class="hero-bottom-bar__scroll">
+        Scroll
+        <span class="hero-bottom-bar__arrow">↓</span>
+      </span>
+    </div>
+
+    <!-- ========== PROJECTS INTRO ========== -->
+    <section class="projects-intro reveal" id="projects">
+      <div class="projects-intro__content">
+        <div class="projects-intro__left">
+          <p class="projects-intro__label">Selected Projects</p>
+          <h2 class="projects-intro__headline">Projects as<br>spatial arguments.</h2>
+        </div>
+        <div class="projects-intro__right">
+          <p class="projects-intro__description">
+            A selection of curatorial projects, exhibitions, and archive-led research developed across independent and institutional contexts.
+          </p>
+        </div>
+      </div>
+      <div class="projects-intro__scroll-indicator">
+        <div class="projects-intro__scroll-line"></div>
+        <span class="projects-intro__scroll-text">Scroll</span>
+      </div>
+    </section>
+
+    <!-- ========== PROJECT LIST ========== -->
+    <div class="projects-list">
+
+      <!-- ===== Project 01: 21g (Text Left / Image Right) ===== -->
+      <article class="project-item reveal">
+        <div class="project-item__text">
+          <span class="project-item__number">01</span>
+          <h3 class="project-item__title">21g</h3>
+          <p class="project-item__meta">Foshan, 2024</p>
+          <p class="project-item__role">Independent Curatorial Project / Co-curator</p>
+          <p class="project-item__description">
+            《21g》以"灵魂是否有重量"这一象征性命题为切入点，通过影像、装置、行为、摄影等多种媒介，讨论可测量与不可测量、物质与精神、经验与想象之间的张力。展览并不试图验证"21克"这一说法，而是将其作为一种策展假设，引导观众在科学、信仰、身体与感知之间来回移动。
+          </p>
+          <a href="project-21g.html" class="project-item__link">
+            View Project
+            <span class="project-item__link-arrow">→</span>
+          </a>
+        </div>
+        <div class="project-item__image">
+          <!--
+            🔧 PROJECT 01 IMAGE
+            ====================
+            Replace with actual project image.
+            Recommended: exhibition documentation photo,
+            landscape orientation, B&W or low saturation.
+            Supports .jpg or .png format.
+            ====================
+          -->
+          <img class="project-item__img" src="images/project-21g.jpg" alt="21g Exhibition"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="project-item__img-fallback" style="display:none;">
+            <span class="project-item__img-fallback-label">Project 01 Image<br>images/project-21g.jpg</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Project 02: Now You See (Image Left / Text Right) ===== -->
+      <article class="project-item project-item--reversed reveal">
+        <div class="project-item__text">
+          <span class="project-item__number">02</span>
+          <h3 class="project-item__title">Now You See</h3>
+          <p class="project-item__meta">London, 2025</p>
+          <p class="project-item__role">UAL MA Curating and Collections Degree Show / Co-curator</p>
+          <p class="project-item__description">
+            Now You See 是 UAL MA Curating and Collections 2025 年毕业展，由全体同学共同策划。展览围绕可见性、记忆、劳动与物质文化展开，思考事物如何被看见、被保存、被忽略或被遗忘，以及策展如何参与这些意义和价值的生成。
+          </p>
+          <a href="project-now-you-see.html" class="project-item__link">
+            View Project
+            <span class="project-item__link-arrow">→</span>
+          </a>
+        </div>
+        <div class="project-item__image">
+          <!--
+            🔧 PROJECT 02 IMAGE
+            ====================
+            Replace with actual project image.
+            Recommended: exhibition documentation photo,
+            landscape orientation, B&W or low saturation.
+            Supports .jpg or .png format.
+            ====================
+          -->
+          <img class="project-item__img" src="images/project-now-you-see.jpg" alt="Now You See Exhibition"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="project-item__img-fallback" style="display:none;">
+            <span class="project-item__img-fallback-label">Project 02 Image<br>images/project-now-you-see.jpg</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Project 03: Politički Radnik (Text Left / Image Right) ===== -->
+      <article class="project-item reveal">
+        <div class="project-item__text">
+          <span class="project-item__number">03</span>
+          <h3 class="project-item__title">Politički Radnik</h3>
+          <p class="project-item__meta">London, 2025</p>
+          <p class="project-item__role">Archive-led Curatorial Project / Co-curator</p>
+          <p class="project-item__description">
+            Politički Radnik: Female Personhood within the Non-Aligned Movement 是一个以 Olja Džuverović 个人档案为基础的研究型策展项目。项目通过信件、照片、文件与个人叙事，讨论不结盟运动语境下女性政治主体如何被记录、遮蔽与重新看见。
+          </p>
+          <a href="project-politicki-radnik.html" class="project-item__link">
+            View Project
+            <span class="project-item__link-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="project-item__image">
+          <!--
+            🔧 PROJECT 03 IMAGE
+            ====================
+            Replace with exhibition documentation photo.
+            Recommended: exhibition documentation photo,
+            landscape orientation, B&W or low saturation.
+            Supports .jpg or .png format.
+            ====================
+          -->
+          <img class="project-item__img" src="images/project-politicki-radnik.jpg" alt="Politički Radnik Exhibition"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="project-item__img-fallback" style="display:none;">
+            <span class="project-item__img-fallback-label">Project 03 Image<br>images/project-politicki-radnik.jpg</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <span class="site-footer__copy">© 2025 Roven Luo. All rights reserved.</span>
+      <div class="site-footer__links">
+        <a href="#" class="site-footer__link">Email</a>
+        <a href="#" class="site-footer__link">Instagram</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ============================================
+    // Smooth scroll to Projects section
+    // ============================================
+    function scrollToProjects(e) {
+      e.preventDefault();
+      const target = document.getElementById('projects');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Nav "Projects" link
+    document.querySelectorAll('a[href="#projects"]').forEach(link => {
+      link.addEventListener('click', scrollToProjects);
+    });
+
+    // Hero bottom bar
+    const heroBar = document.getElementById('heroBottomBar');
+    if (heroBar) {
+      heroBar.addEventListener('click', scrollToProjects);
+    }
+
+    // ============================================
+    // Header background on scroll
+    // ============================================
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        header.classList.add('header--scrolled');
+      } else {
+        header.classList.remove('header--scrolled');
+      }
+    });
+
+    // ============================================
+    // Scroll reveal — IntersectionObserver
+    // Triggers once per element
+    // ============================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // CV dropdown — mobile direct download
+    const cvTrigger = document.querySelector('.header__nav-dropdown-trigger');
+    if (cvTrigger) {
+      cvTrigger.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          window.location.href = 'Roven-Luo-CV.pdf';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
